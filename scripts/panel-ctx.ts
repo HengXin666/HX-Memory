@@ -1,22 +1,9 @@
 // scripts/panel-ctx.ts — HX-Memory 面板后端的一部分 (2026-11-02 从 panel-server.ts 按职责拆出, verify-structure 400 行约束)。
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { spawn } from "node:child_process";
-import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { chmodSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { type IncomingMessage, type ServerResponse } from "node:http";
 import { homedir } from "node:os";
-import { extname, isAbsolute, join, normalize, relative, resolve, sep } from "node:path";
-import { openMemoryStack, type MemoryStack } from "../src/app/stack.ts";
-import { embedderFromConfig, embeddingSource, encryptSecret, readEmbeddingConfig, resolveSecret, type EmbeddingConfig } from "../src/app/embedding-config.ts";
-import { DEFAULT_KB_DIRS, KbSync, kbNamespace, kbSourceNamespace, walkMarkdown } from "../src/kb/kb-sync.ts";
-import { CanonicalStore } from "../src/external/store.ts";
-import { compensateAtTurnEnd, createDetector, LEXICON_MODEL } from "../src/frustration/detect.ts";
-import { explain, type LinearModel } from "../src/frustration/classifier.ts";
-import { extractFeatures } from "../src/frustration/features.ts";
-import { MODEL } from "../src/frustration/model.ts";
-import { CATALOG, STATE_TEXT, stateOf } from "./eval/report.ts";
-import { DECAY, NORMATIVE_KINDS, SUPERSEDED_FACTOR, TOPIC_OVERLAP, TOPIC_STRONG, ageDaysOf, decayCurve, effectiveConfidence, retention, retentionOf, supersedeByRecency } from "../src/kernel/temporal.ts";
-import { selectAlwaysOnDetailed } from "../src/trigger/always-on.ts";
-import { qualityOf, summarizeQuality, QUALITY_MIN_LEN, LOW_QUALITY_LEN } from "../src/app/memory-quality.ts";
-import { estimateTokens } from "../src/kernel/ranking.ts";
+import { extname, join, normalize, resolve } from "node:path";
+import { encryptSecret, resolveSecret } from "../src/app/embedding-config.ts";
 
 export const REPO = resolve(new URL("..", import.meta.url).pathname);
 export const arg = (k: string, d: string) => {

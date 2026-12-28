@@ -8,7 +8,6 @@
 // 这里落到声明式、类型化、可测试形态: MemoryBinding + 确定性判定。
 import type { MemoryEntry, Query } from "./types.ts";
 import { TriggerPolicy, type TriggerDecision } from "../trigger/policy.ts";
-import { formatEntryLine } from "./injection-format.ts";
 import { estimateTokens } from "./ranking.ts";
 import type { RetrievalRequest, RetrievalWarmup, SyncMemoryStore, SyncRetriever } from "./ports.ts";
 import { normalizeScopeArg, type ProjectScopeArg } from "./project-lineage.ts";

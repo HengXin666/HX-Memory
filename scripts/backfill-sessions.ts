@@ -26,11 +26,11 @@
 //        [--since 2026-10-11T06:44:54Z] [--until <ISO>] [--sessions ~/.dsh/sessions] [--root ~/.dsh/hx-memory]
 //        [--dry-run] [--allow-heuristic] [--limit-sessions N] [--json out.json]
 //   key 也可以不放环境变量: 面板「模型」页保存的配置用 --panel-config 读取 (只读 baseUrl/model 与 keyMode=env 的变量名)。
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { FileBackend } from "../src/storage/file-store.ts";
-import { listSessionFiles, parseSession, readZstd, type Ev, type Header } from "./lib/dsh-session-log.ts";
+import { listSessionFiles, parseSession, readZstd, type Ev } from "./lib/dsh-session-log.ts";
 import { EpisodeStore } from "../src/storage/episode-store.ts";
 import { CapturePipeline } from "../src/capture/pipeline.ts";
 import type { TurnStructurer } from "../src/capture/structurer.ts";
@@ -233,7 +233,7 @@ export async function backfill() {
 
 if (process.argv[1]?.endsWith("backfill-sessions.ts")) {
   const r = await backfill();
-  const { newEntries, ...brief } = r;
+  const { newEntries: _newEntries, ...brief } = r;
   console.log(JSON.stringify(brief, null, 2));
   const out = opt("json");
   if (out) writeFileSync(out, JSON.stringify(r, null, 2));

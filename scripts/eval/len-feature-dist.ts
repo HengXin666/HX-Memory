@@ -21,7 +21,7 @@ for (const r of rows) {
   const y = r.label === "none" ? 0 : 1;
   const lex = detectNegative(maskTechTerms(r.text).masked, c).hits.length > 0;
   const b = tab[BUCKETS.findIndex(([, lo, hi]) => len >= lo && len <= hi)] ?? tab[0]!;
-  if (y) { b.pos++; lex ? b.lexPos++ : b.noLexPos++; } else { b.neg++; lex ? b.lexNeg++ : b.noLexNeg++; }
+  if (y) { b.pos++; if (lex) b.lexPos++; else b.noLexPos++; } else { b.neg++; if (lex) b.lexNeg++; else b.noLexNeg++; }
   if (len <= 12) short.push({ sid: r.sid, y, lex, text: r.text.slice(0, 40) });
 }
 const P = rows.filter((r) => r.label !== "none").length;

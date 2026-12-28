@@ -25,12 +25,7 @@ import { buildTranscript, transcriptItemsOf } from "../../capture/transcript.js"
 import { GeneralizerService } from "../../generalize/service.ts";
 import { makeLlmAbstractor } from "./llm-abstractor.js";
 import { makeLlmStructurer } from "./llm-structurer.js";
-import { HybridRetriever } from "../../retrieval/hybrid.js";
-import { MemoryFacade } from "../../app/facade.js";
 import { MemoryNormalizer } from "../../app/normalize.ts";
-import { LexicalEmbedder } from "../../retrieval/embedding-lexical.js";
-import { LinearVectorIndex } from "../../retrieval/vector.js";
-import { ProjectedVectorIndex } from "../../retrieval/vector-projected.js";
 import { wireRetrieval } from "./retrieval-wiring.js";
 import { makeLedgers } from "./ledgers-wiring.js";
 import { Binder } from "../../kernel/binder.ts";
@@ -45,8 +40,6 @@ import { createLiveSettings } from "./settings-live.js";
 // 整个命名空间消失, 且**没有任何报错** (2026-09-29 实测)。
 export { Config, MEMORY_SETTINGS_NAMESPACE, MEMORY_SETTING_KEYS } from "./settings.js";
 import { createTriggerCache } from "./trigger-cache.js";
-import { ScheduleLog } from "./schedule-log.js";
-import { CaptureLog } from "./capture-log.js";
 import { wireMaintenance } from "./maintenance-wiring.js";
 import { wireSettings } from "./settings-wiring.js";
 import { wireLifecycle } from "./lifecycle-wiring.js";
@@ -87,7 +80,7 @@ export function apply(ctx: Context, options: HxMemoryPluginOptions = {}): void {
 
   const bindingStore = new BindingStore(root);
   // 检索器 + Facade 组装在 retrieval-wiring.ts (向量通道: 环境变量 > 面板 embedding 段 > 词法近似)。
-  const { retriever, facade, localEmbedder, generalizerHolder } = wireRetrieval(store, root, settings);
+  const { retriever, facade, generalizerHolder } = wireRetrieval(store, root, settings);
   // 证据链: 条目 → 原文 (与 app/stack.ts 同一接线, 保证各宿主行为一致)。
   facade.withEvidence(new EpisodeStore({ root, retentionDays: settings().episodeRetentionDays }));
 

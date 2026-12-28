@@ -3,7 +3,6 @@
 // 工具注册经 ctx.tools.register (defineTool 的 parameters/output/presentCall 契约)。
 import { defineTool } from "@deepseek-ai/dsh-tools";
 import type { MemoryOperations } from "../../kernel/ports.ts";
-import type { MemoryEntry } from "../../kernel/types.ts";
 import { scopeOfSession } from "./session-scope.ts";
 import type { GeneralizerService } from "../../generalize/service.ts";
 import type { SyncRetriever } from "../../kernel/ports.ts";

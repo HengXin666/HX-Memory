@@ -38,7 +38,7 @@
 
 ## 4. 端到端证据 (真实捕获路径, 非单测桩)
 
-`.tmp/bench/verify-evidence-chain.ts` 走 `flushTurn` ← `capture-ledger`:
+`.tmp/bench/verify-evidence-chain.ts` 走 `flushTurn` ← `capture-ledger`: <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 ```text
 条目: c2168f6a6c295d6cd  derivedFrom=["epc68e10892328418e","epb403d3d38d5642ed"]

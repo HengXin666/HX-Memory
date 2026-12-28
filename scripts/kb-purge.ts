@@ -65,7 +65,6 @@ function counts(file: string): Counts {
     db.close();
   }
 }
-const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 const log = (...a: unknown[]) => console.log(...a);
 const fail = (msg: string): never => {
   console.error("✗ " + msg + "\n  (已停止; 记忆根未被修改)" );

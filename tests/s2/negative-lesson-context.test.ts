@@ -86,7 +86,7 @@ describe('transcript 本身', () => {
   it('### 预算内**不截断**  这是前缀能复用的前提', () => {
     const whole = buildTranscript(transcriptItemsOf(EPISODES, 's1'));
     expect(whole).toContain('把设置页的布局改一下');
-    expect(whole, '不许加\"已省略\"标记').not.toContain('已省略');
+    expect(whole, '不许加"已省略"标记').not.toContain('已省略');
   });
 
   it('### 超预算时从最早丢并**显式声明**, 不许默默截断', () => {

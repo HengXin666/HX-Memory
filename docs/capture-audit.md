@@ -32,7 +32,7 @@ skip 细分:
 
 ## 3. 已确认的缺陷: 祈使式禁令整类漏网
 
-真实丢弃样本 (从账本 + episode 原文取样, 见 `.tmp/bench/dropped-turns.json`):
+真实丢弃样本 (从账本 + episode 原文取样, 见 `.tmp/bench/dropped-turns.json`): <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 ```text
 ✗ all 不要每次都在本桌面启动浏览器!          ← 用户对助手行为的直接约束
@@ -86,7 +86,7 @@ skip 细分:
 
 ### 6.1 最根本一条: answer 完全不参与判据
 
-`captureTurn` 的三个判据函数只吃 `input.text` (用户的措辞)。复现 (`.tmp/bench/verify-answer-blind.ts`):
+`captureTurn` 的三个判据函数只吃 `input.text` (用户的措辞)。复现 (`.tmp/bench/verify-answer-blind.ts`): <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 | 提问 | 回答 | 结果 |
 | --- | --- | --- |
@@ -238,7 +238,7 @@ skip 细分:
 盲审把它列为"待验证": episode 里 user 记录 445 条 / assistant 记录 120 条 (27%),
 怀疑 `runtime.ts` 的 `turn/start` 只重置 `messages` 不重置 `answers` 导致串台。
 
-**我方直读 runtime 状态复现 (`.tmp/bench/verify-answers-leak2.ts`), 确认成立**:
+**我方直读 runtime 状态复现 (`.tmp/bench/verify-answers-leak2.ts`), 确认成立**: <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 ```text
 turn1 后        : messages=["问题一: 缓存怎么配"]  answers=["回答一: 缓存过期设 60 秒, cache.ts:42"]
@@ -457,7 +457,7 @@ accept 后条目**真的在库里**且 source 正确、reject 后库**没有新�
 
 ### 22.1 实测: 同一句只差一个问号, 处置却相反
 
-`.tmp/bench/diag-symmetry2.ts` 用**都能通过 captureTurn** 的两句对照 (差别只在问号):
+`.tmp/bench/diag-symmetry2.ts` 用**都能通过 captureTurn** 的两句对照 (差别只在问号): <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 | 输入 | 落盘 | 待审 | noConclusion |
 | --- | --- | --- | --- |
@@ -2002,7 +2002,7 @@ degraded: ["semantic:no-embedder (回退 词/bigram 覆盖率)"]
 
 | 项 | 值 |
 | --- | --- |
-| 快照读取 | `.tmp/bench/cases.json` (生成于 **09-12**) |
+| 快照读取 | `.tmp/bench/cases.json` (生成于 **09-12**) | <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 | 生成器 | `bench/lib/cases.ts`  即我在 `docs/eval-audit.md` 判定为**自导自演**的那份 |
 | 已有替代 | `bench/lib/cases-from-dialogue.ts` (我 09-18 加的**真实对话**生成器)  **但快照没用它** |
 
@@ -2021,7 +2021,7 @@ degraded: ["semantic:no-embedder (回退 词/bigram 覆盖率)"]
 
 ### 86.3 处置决策 (本轮不改门禁)
 
-我**没有**直接替换 `cases.json` 并重写快照, 理由:
+我**没有**直接替换 `cases.json` 并重写快照, 理由: <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 1. 换基准会让**11 项指标全部跳变**, 而快照的用途是"防止**无意的**行为回归" 
    基准一换, 历史对比就断了, 需要同时重建"新版基准下的基线";
@@ -6021,9 +6021,9 @@ cov=0.14 「HX-Memory 修复链收尾: …」 vs 「HX-Memory 决定性的可区
 
 ### 218.7 本轮的方法论记录
 
-本轮我又犯了一次同类错误: `diag-why-no-project.ts` 因为**缺 `estimate` 参数**而异常,
+本轮我又犯了一次同类错误: `diag-why-no-project.ts` 因为**缺 `estimate` 参数**而异常, <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 我一度把它读成"项目条目 0 条是常态"。
-后来用 `verify-two-paths.ts` **对比两条调用路径**才发现: 那是**我的脚本问题**, 不是产品行为。
+后来用 `verify-two-paths.ts` **对比两条调用路径**才发现: 那是**我的脚本问题**, 不是产品行为。 <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 > **这次的教训比前几次更具体**: 当用**直接调内部函数**的方式验证时,
 > 必须与**真实入口** (facade) 对比一次  否则"内部函数的行为"可能不是"产品的行为"。
@@ -12410,8 +12410,8 @@ abstain   = [c for c in cases if not c["expect"]]   # 268 条
 
 | 用例集 | 条数 | 正/负 | query 中位 |
 | --- | --- | --- | --- |
-| **`cases.json`** (快照在用) | 171 | **166 / 5** | **12 字** |
-| `cases-dialogue3.json` (真实对话) | 339 | 71 / 268 | 79 字 |
+| **`cases.json`** (快照在用) | 171 | **166 / 5** | **12 字** | <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
+| `cases-dialogue3.json` (真实对话) | 339 | 71 / 268 | 79 字 | <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 **⇒ 快照的"弃权率"建立在 5 条样本上**  `A 0.8` / `B 0.6`。
 
@@ -12421,7 +12421,7 @@ abstain   = [c for c in cases if not c["expect"]]   # 268 条
 
 ### 421.2 先确认这不是"语料固定"的问题
 
-`corpus.json` 生成于 09-15 (80 条), 而真库现在有 286 条。我一度以为那是漂移。
+`corpus.json` 生成于 09-15 (80 条), 而真库现在有 286 条。我一度以为那是漂移。 <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 **核实后: 快照的用途是"防漂移" (CI 比对历史数字)** ⇒ **固定语料是对的** 
 否则每次库变化都会让 CI 失败, 快照就失去意义。
@@ -19024,7 +19024,7 @@ export function tokenSetOf(text: string): Set<string> {
 | 项 | 发现 |
 | --- | --- |
 | 该文档 §7 「决定性实验」 | **已有分层归因**: 词面可解层召回 **0.486** / 需语义层 **0.100** ← **就是待办 2 要的东西** |
-| 实验脚本 | `.tmp/bench/layer-attrib.ts`  **存在**, 但在 **`.tmp/`** (临时目录, **不入版本库**) |
+| 实验脚本 | `.tmp/bench/layer-attrib.ts`  **存在**, 但在 **`.tmp/`** (临时目录, **不入版本库**) | <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 | 是否进常规报告 | **否**  `bench/snapshot.ts` 里没有任何语义分层 |
 
 **⇒ 缺口不是「没做过」, 而是「做过但没常态化」**  于是**后续改动会不会伤到需语义层, 无人盯**。

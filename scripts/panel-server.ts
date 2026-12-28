@@ -17,24 +17,14 @@
 // 用法: node --experimental-strip-types --no-warnings scripts/panel-server.ts [--port 36100]
 // 环境: HX_MEMORY_ROOT (默认 ~/.dsh/hx-memory)  HX_PANEL_CONFIG_DIR (默认 ~/.config/hx-memory-panel)
 //       HX_PANEL_SECRET (可选主密钥, 不落盘)  HX_KB_ROOT (主语料根, 默认取 eval-out/K3.json 的 src)
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { spawn } from "node:child_process";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { homedir } from "node:os";
-import { extname, isAbsolute, join, normalize, relative, resolve, sep } from "node:path";
-import { openMemoryStack, type MemoryStack } from "../src/app/stack.ts";
-import { embedderFromConfig, embeddingSource, encryptSecret, readEmbeddingConfig, resolveSecret, type EmbeddingConfig } from "../src/app/embedding-config.ts";
-import { DEFAULT_KB_DIRS, KbSync, kbNamespace, kbSourceNamespace, walkMarkdown } from "../src/kb/kb-sync.ts";
-import { CanonicalStore } from "../src/external/store.ts";
-import { compensateAtTurnEnd, createDetector, LEXICON_MODEL } from "../src/frustration/detect.ts";
-import { explain, type LinearModel } from "../src/frustration/classifier.ts";
-import { extractFeatures } from "../src/frustration/features.ts";
+import { isAbsolute, join } from "node:path";
+import { embeddingSource } from "../src/app/embedding-config.ts";
+import { kbNamespace, kbSourceNamespace, walkMarkdown } from "../src/kb/kb-sync.ts";
 import { MODEL } from "../src/frustration/model.ts";
 import { CATALOG, STATE_TEXT, stateOf } from "./eval/report.ts";
-import { DECAY, NORMATIVE_KINDS, SUPERSEDED_FACTOR, TOPIC_OVERLAP, TOPIC_STRONG, ageDaysOf, decayCurve, effectiveConfidence, retention, retentionOf, supersedeByRecency } from "../src/kernel/temporal.ts";
-import { selectAlwaysOnDetailed } from "../src/trigger/always-on.ts";
 import { qualityOf, summarizeQuality, QUALITY_MIN_LEN, LOW_QUALITY_LEN } from "../src/app/memory-quality.ts";
-import { estimateTokens } from "../src/kernel/ranking.ts";
 import { CONFIG_DIR, CONFIG_FILE, DIST, EVAL_DIR, HOST, KB_NOTE, type KbSource, MEMORY_ROOT, PORT, SINGLE_FILE, STARTED, body, iso, loadConfig, parseAt, readJson, saveConfig, send, serveStatic } from "./panel-ctx.ts";
 import { type Entry, bankOfEntry, entries, external, getStack, purgeJobOf, retrievalMode, stackErrorOf, startPurge } from "./panel-state.ts";
 import { kbFiles, kbView, primarySource, runSync } from "./panel-kb.ts";
