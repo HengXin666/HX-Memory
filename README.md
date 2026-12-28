@@ -1,15 +1,42 @@
-# HX-Memory
+<p align="center">
+  <img src="docs/assets/hero.svg" width="100%" alt="HX-Memory: 自维护, 可插拔, 跨项目推广的 Agent 记忆层; 圆形头像里看板娘捧着玻璃瓶, 接住会话窗口落下的记忆雨, 凝成一颗规则结晶, 光束分给周围的项目盒">
+</p>
 
-> **自维护 · 可插拔 · 跨项目推广的 Agent 记忆层** — 让 AI 记住你的踩坑, 把"项目 A 的教训"自动变成"所有项目的规则"。
+<p align="center">
+  <a href="https://github.com/HengXin666/HX-Memory/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HengXin666/HX-Memory/ci.yml?branch=main&style=flat-square&label=ci" alt="ci"></a>
+  <a href="https://github.com/HengXin666/HX-Memory/actions/workflows/boot-smoke.yml"><img src="https://img.shields.io/github/actions/workflow/status/HengXin666/HX-Memory/boot-smoke.yml?branch=main&style=flat-square&label=boot-smoke" alt="boot-smoke"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-a3e635?style=flat-square" alt="license Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.7">
+  <img src="https://img.shields.io/badge/Node-%E2%89%A5%2022.5-c38cff?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22.5+">
+  <img src="https://img.shields.io/badge/MCP-6%20tools-58c4ff?style=flat-square" alt="MCP 6 tools">
+  <img src="https://img.shields.io/badge/%E8%A7%84%E5%88%99-%E4%BA%BA%E5%B7%A5%E7%A1%AE%E8%AE%A4%E6%89%8D%E7%94%9F%E6%95%88-a3e635?style=flat-square" alt="规则人工确认才生效">
+</p>
 
-![CI](https://img.shields.io/github/actions/workflow/status/HengXin666/HX-Memory/ci.yml?label=ci)
-![boot-smoke](https://img.shields.io/github/actions/workflow/status/HengXin666/HX-Memory/boot-smoke.yml?label=boot-smoke)
-![license](https://img.shields.io/github/license/HengXin666/HX-Memory)
-![ts](https://img.shields.io/badge/TypeScript-5.7-3178c6)
+<p align="center">
+  <b>在一个项目里踩过的坑, 别的项目不用再踩</b><br>
+  <sub>会话里自动记下踩坑, 决策与偏好 · 你点一下确认才推广成全局规则 · 每一步确定性注入 · DSH, MCP, CLI 共用一份记忆</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/terminal.svg" width="100%" alt="终端卡: 临时记忆库导入样例, 没有确认记录的规则被拒, 在新项目的说法下召回别的项目的两条教训和已确认规则, sync 把规则写进新仓库的 AGENTS.md">
+</p>
+
+<p align="center">
+  <a href="#它解决什么问题">它解决什么</a> ·
+  <a href="#它是怎么工作的">工作原理</a> ·
+  <a href="#快速上手-30-秒看懂怎么用">快速上手</a> ·
+  <a href="#使用入口-你可以在哪些地方触达它">使用入口</a> ·
+  <a href="#亮点-产品能力-不是工程底线">亮点</a> ·
+  <a href="#测试与门禁">测试与门禁</a> ·
+  <a href="#路线图">路线图</a> ·
+  <a href="#参与贡献">参与贡献</a>
+</p>
 
 ---
 
 ## 它解决什么问题
+
+> **自维护 · 可插拔 · 跨项目推广的 Agent 记忆层** — 让 AI 记住你的踩坑, 把"项目 A 的教训"自动变成"所有项目的规则"。
 
 大多数 Agent 记忆系统只有**单个项目内的"记与取"**: 今天在这个仓库踩的坑, 明天换一个仓库, 同样的坑再踩一遍。
 
@@ -28,6 +55,30 @@ HX-Memory 补上缺的那一环  **跨项目推广**:
 **没有你的确认, 机器不会推广任何规则**  推广是人工闸门, 不是 AI 自作主张。
 
 ---
+
+## 它是怎么工作的
+
+<p align="center">
+  <img src="docs/assets/flow.svg" width="100%" alt="HX-Memory 推广闭环: 会话, 自动捕获, 聚类提议, 人工确认, 全局规则, 注入任何项目, 六个阶段依次流过">
+</p>
+
+1. **会话**: 你在任何 DSH 会话里正常聊天, 踩坑, 决策, 偏好都是信号; 也可以直接说 "记住 X"
+2. **自动捕获**: 一轮对话变成一条 `MemoryEntry` (kind 推断, 指纹去重, 双时态), 落成 Markdown 真相文件, 原始轮次记进 episode 供溯源
+3. **聚类提议**: 推广批次把最近的经验聚成待审提议, 模型也能用 `memory_rule_propose` 直接提议; 两条路都只进人工队列
+4. **人工确认**: 你在 DSH 设置 → 记忆审阅里逐条确认或驳回; 规则必须带 `confirmedBy` / `confirmedAt`, 导入时没有确认记录的规则会被拒 (上面终端卡第一条)
+5. **全局规则**: 规则与它的实例双向链接, 推广可追溯; 规则永不被机器改写
+6. **注入任何项目**: `agent/pre-step` 按绑定确定性注入, `hx-memory sync` 写进 AGENTS.md, MCP 客户端用同一个 Facade 检索
+
+<details>
+<summary>原来的能力闭环示意</summary>
+
+```text
+会话捕获 → lesson 落盘 (truth-in-files) → 批量推广 → 人工确认 → 全局规则
+                                                                   ↓
+                任何项目的新会话 start → 召回规则注入 context (跨项目生效)
+```
+
+</details>
 
 ## 快速上手 (30 秒看懂怎么用)
 
@@ -180,6 +231,16 @@ Node ≥ 22.5 (存储层用 `node:sqlite`)。
 
 ## 亮点 (产品能力, 不是工程底线)
 
+<p align="center">
+  <img src="docs/assets/features.svg" width="100%" alt="HX-Memory 六个亮点: 自动捕获, 确定性注入, 人工闸门, 换宿主不换语义, 衰减与溯源, 挨骂变规则">
+</p>
+
+<p align="center">
+  <img src="docs/assets/metrics.svg" width="100%" alt="HX-Memory 的几个数: 9 个使用入口, 6 个 MCP 工具, 201 个 vitest 测试文件, 15 个 hx-memory CLI 子命令">
+</p>
+
+<sub>指标出处: 入口与 MCP 工具见上面的使用入口表; 测试文件数是 `find tests -name '*.test.ts'`, 子命令数是 `hx-memory --help` 的用法行, 2026-12-29 在容器里对 main 数的</sub>
+
 ### 🧠 1. 跨项目推广: 一条经验, 所有项目受益
 
 - 记忆的终点不是"记住", 而是"在别处也生效"。
@@ -320,16 +381,6 @@ scripts/
   smoke-dsh.sh                # 真机 DSH 行为门禁
 ```
 
-## 能力闭环
-
-```text
-会话捕获 → lesson 落盘 (truth-in-files) → 批量推广 → 人工确认 → 全局规则
-                                                                   ↓
-                任何项目的新会话 start → 召回规则注入 context (跨项目生效)
-```
-
----
-
 ## 测试与门禁
 
 | 层               | 位置                   | 内容                                                                                                           |
@@ -391,6 +442,36 @@ relations/tags/structured 重建无损、CRLF/BOM/反斜杠矩阵逐字往返、
 | 010 | `project` 键 = 会话工作目录所属仓库名 (而非 session id 或目录名), 捕获/绑定/召回全链路统一 |
 | 011 | 真相 → 索引必须无损往返 (relations/tags/structured 全部写回文件并可读回)    |
 
-## License
+## 项目进展
 
-Apache-2.0
+<p align="center">
+  <img src="https://raw.githubusercontent.com/HengXin666/HX-Memory/readme-stats/stats.svg" width="100%" alt="HX-Memory 进展: 提交数, 合入的 PR, 净增代码行与活跃天数, 净代码行折线与每周提交柱">
+</p>
+
+<sub>这张卡由 <code>.github/workflows/readme-stats.yml</code> 从 git 历史重画, 推到 <code>readme-stats</code> 分支; main 有推送时和每周一更新</sub>
+
+## 路线图
+
+- [x] Hindsight 召回走 memories/recall (#2)
+- [x] 代码任务的纠正按范围沉淀 (#4)
+- [x] 接入仓库治理规范: 提交规范检查与 commit-msg 钩子 (#5)
+- [ ] 记忆与知识库拆开, 引擎外置, 挫折闭环必须在当轮生效 (#1)
+- [ ] 会话中的自动冲突消解: 新记忆推翻旧记忆 (`docs/architecture-v2.md` §4.3, 见上面亮点 3 的说明)
+
+## 参与贡献
+
+- 先开 issue 说清要改什么, 再从 `main` 拉分支
+- 提交前跑 `bash scripts/verify.sh` (build, 类型, 全部单测, 文档引用与结构); 文档守 `.agents/rules/docs.md`, 架构守 `.agents/rules/engineering.md`, 细则见 [CONTRIBUTING.md](CONTRIBUTING.md)
+- 改了行为, 架构, 共享契约或工具链, 同一个提交里加或更新一篇 Agent Note (`.agents/notes/`), 规则见 [AGENTS.md](AGENTS.md)
+- 提交信息与 PR 标题用 `[type]: 描述` (`.github/commit-convention.yml`); PR 正文写 `## Why` 和 `Closes #N`, CI 绿后 squash 合入
+- README 的卡片 (`docs/assets/*.svg`) 是生成的, 不手改: 改 `docs/assets/showcase.json`, 再用 HX-Home 的 `hx-readme-showcase` skill 生成
+
+## 许可
+
+[Apache-2.0](LICENSE) © HengXin666
+
+<p align="center">
+  <img src="docs/assets/art/sticker.png" width="96" alt="看板娘把一张发光卡片钉在软木板上, 红线连着另外两张卡片, 回头笑">
+  <br>
+  <sub>每条记忆都能顺着红线追回它来自哪一轮对话</sub>
+</p>

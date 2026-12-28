@@ -1,0 +1,198 @@
+{
+  "repo": "HengXin666/HX-Memory",
+  "identity": {
+    "verb": "接住各个项目会话里落下的踩坑记忆, 在瓶里炼成一条规则, 再分给每个项目",
+    "pose_key": "catch-lesson-rain-in-jar-crystal-to-projects",
+    "motif": "rain",
+    "layout": "portrait",
+    "why": "记忆与检索: 下落的数据雨做背景, 青柠绿是新芽和 ok 的颜色; 看板娘用玻璃瓶接住会话里落下的教训, 凝成一颗规则结晶, 光束分给周围的项目盒, 正是 一处踩坑, 处处生效"
+  },
+  "palette": {
+    "bg": "#0b1008",
+    "card": "#131b10",
+    "line": "#27341f",
+    "fg": "#f1f6ea",
+    "mute": "#a8b59d",
+    "a1": "#a3e635",
+    "a2": "#c38cff",
+    "a3": "#58c4ff"
+  },
+  "sticker": "docs/assets/art/sticker.png",
+  "hero": {
+    "layout": "portrait",
+    "motif": "rain",
+    "art": "docs/assets/art/hero-art.jpg",
+    "kicker": "MEMORY · RULES · RECALL",
+    "title": "HX-Memory",
+    "tagline": "自维护, 可插拔, 跨项目推广的 Agent 记忆层",
+    "slogan": "一处踩坑 · 你点确认 · 处处生效",
+    "chips": [
+      "TypeScript 5.7",
+      "Node ≥ 22.5 · node:sqlite",
+      "DSH 插件 · MCP · CLI"
+    ]
+  },
+  "metrics_label": "HX-Memory 的几个数",
+  "metrics": [
+    {
+      "value": "9 个",
+      "label": "使用入口, 自动记到衰减整合"
+    },
+    {
+      "value": "6 个",
+      "label": "MCP 工具, 和 DSH 共用一份记忆"
+    },
+    {
+      "value": "201 个",
+      "label": "vitest 测试文件"
+    },
+    {
+      "value": "15 个",
+      "label": "hx-memory CLI 子命令"
+    }
+  ],
+  "metrics_sticker": false,
+  "flow": {
+    "label": "HX-Memory 推广闭环: 项目 A 的踩坑经捕获, 聚类与人工确认, 变成注入到任何项目的全局规则",
+    "style": "pipeline",
+    "nodes": [
+      {
+        "title": "会话",
+        "sub": "踩坑 · 决策 · 偏好"
+      },
+      {
+        "title": "自动捕获",
+        "sub": "落盘 + episode 血缘"
+      },
+      {
+        "title": "聚类提议",
+        "sub": "推广批次 · rule_propose"
+      },
+      {
+        "title": "人工确认",
+        "sub": "记忆审阅面板"
+      },
+      {
+        "title": "全局规则",
+        "sub": "confirmedBy / confirmedAt"
+      },
+      {
+        "title": "注入任何项目",
+        "sub": "pre-step · AGENTS.md · MCP"
+      }
+    ]
+  },
+  "features": {
+    "label": "HX-Memory 亮点",
+    "cols": 3,
+    "items": [
+      {
+        "icon": "chat",
+        "title": "自动捕获",
+        "sub": "任何 DSH 会话",
+        "points": [
+          "踩坑, 决策, 偏好被隐式记下",
+          "也可以直接说 记住 X"
+        ]
+      },
+      {
+        "icon": "bolt",
+        "title": "确定性注入",
+        "sub": "agent/pre-step",
+        "points": [
+          "绑定命中的项目每步带上记忆",
+          "只在首轮一次, 或逐轮补差量"
+        ]
+      },
+      {
+        "icon": "shield",
+        "title": "人工闸门",
+        "sub": "记忆审阅面板",
+        "points": [
+          "推广提议只进人工队列",
+          "未确认的规则永不召回"
+        ]
+      },
+      {
+        "icon": "layers",
+        "title": "换宿主不换语义",
+        "sub": "DSH · MCP · Codex CLI",
+        "points": [
+          "都经同一个 MemoryFacade",
+          "同一条检索与治理口径"
+        ]
+      },
+      {
+        "icon": "clock",
+        "title": "衰减与溯源",
+        "sub": "consolidate · evidence",
+        "points": [
+          "短命记忆置为 expired, 可逆",
+          "每条记忆追回原始对话"
+        ]
+      },
+      {
+        "icon": "spark",
+        "title": "挨骂变规则",
+        "sub": "lessons 闭环",
+        "points": [
+          "harvest, judge, curate, compile",
+          "纠正过的事不再犯"
+        ]
+      }
+    ]
+  },
+  "terminal": {
+    "label": "签名卡: 新建的临时记忆库导入几条样例, 未确认的规则被拒, 新项目的查询召回别的项目的教训, sync 把确认过的规则写进新仓库的 AGENTS.md (容器里跑, 不碰任何真实记忆)",
+    "title": "hx-memory · 临时 --root",
+    "prompt": "$",
+    "columns": 1,
+    "blocks": [
+      {
+        "cmd": "hx-memory import --root mem < seed.jsonl | jq -c .errors",
+        "out": [
+          "[\"rule-p1: rule entries must carry a confirmation record (confirmedBy/confirmedAt)\"]"
+        ]
+      },
+      {
+        "cmd": "hx-memory search --root mem --text \"两个容器并发写同一个目录\" --limit 3",
+        "out": [
+          "[lesson][les-b1] 两个容器并发写缓存目录互相覆盖, 改成每个 worker 一个子目录",
+          "    why: bm25+vector",
+          "[rule][rule-g1] 涉及容器或并发的任务, 先检查并发策略 (锁, 单写者, 独立目录)",
+          "    why: bm25+vector",
+          "[lesson][les-a1] 多个 worker 同时写一个 SQLite 文件, 偶发 database is locked",
+          "    why: bm25+vector"
+        ]
+      },
+      {
+        "cmd": "hx-memory sync --root mem --repo new-repo && tail -n 4 new-repo/AGENTS.md",
+        "out": [
+          "AGENTS.md 已更新 (1 条规则)",
+          "以下规则来自长期记忆, 已在其他项目验证, 适用于本项目:",
+          "- 涉及容器或并发的任务, 先检查并发策略 (锁, 单写者, 独立目录)",
+          "  _来源: panel:review/2026-12-23_",
+          "<!-- hx-memory:rules:end -->"
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "exclude": [
+      "docs/assets/*",
+      "*pnpm-lock.yaml",
+      "dist/*",
+      "docs/*.html",
+      "eval-out/*",
+      "bench/*",
+      ".agents/skills/*",
+      "tests/fixtures/*",
+      "docs/capture-audit.md"
+    ],
+    "sticker": "docs/assets/art/sticker.png",
+    "labels": {
+      "title": "HX-Memory 进展",
+      "chart": "净代码行 (折线) 与提交 (柱), 时间轴从第一次提交到今天"
+    }
+  }
+}
