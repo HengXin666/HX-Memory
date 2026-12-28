@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/HengXin666/HX-Memory/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HengXin666/HX-Memory/ci.yml?branch=main&style=flat-square&label=ci" alt="ci"></a>
   <a href="https://github.com/HengXin666/HX-Memory/actions/workflows/boot-smoke.yml"><img src="https://img.shields.io/github/actions/workflow/status/HengXin666/HX-Memory/boot-smoke.yml?branch=main&style=flat-square&label=boot-smoke" alt="boot-smoke"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/HengXin666/HX-Memory?style=flat-square&color=a3e635" alt="license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-a3e635?style=flat-square" alt="license Apache-2.0"></a>
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.7">
   <img src="https://img.shields.io/badge/Node-%E2%89%A5%2022.5-c38cff?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22.5+">
   <img src="https://img.shields.io/badge/MCP-6%20tools-58c4ff?style=flat-square" alt="MCP 6 tools">
@@ -463,7 +463,7 @@ relations/tags/structured 重建无损、CRLF/BOM/反斜杠矩阵逐字往返、
 - 先开 issue 说清要改什么, 再从 `main` 拉分支
 - 提交前跑 `bash scripts/verify.sh` (build, 类型, 全部单测, 文档引用与结构); 文档守 `.agents/rules/docs.md`, 架构守 `.agents/rules/engineering.md`, 细则见 [CONTRIBUTING.md](CONTRIBUTING.md)
 - 改了行为, 架构, 共享契约或工具链, 同一个提交里加或更新一篇 Agent Note (`.agents/notes/`), 规则见 [AGENTS.md](AGENTS.md)
-- 提交信息与 PR 标题用 `[type] 描述` (`.github/commit-convention.yml`); PR 正文写 `## Why` 和 `Closes #N`, CI 绿后 squash 合入
+- 提交信息与 PR 标题用 `[type]: 描述` (`.github/commit-convention.yml`); PR 正文写 `## Why` 和 `Closes #N`, CI 绿后 squash 合入
 - README 的卡片 (`docs/assets/*.svg`) 是生成的, 不手改: 改 `docs/assets/showcase.json`, 再用 HX-Home 的 `hx-readme-showcase` skill 生成
 
 ## 许可
