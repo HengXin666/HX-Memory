@@ -12,7 +12,7 @@ const meta = JSON.parse(readFileSync(".tmp/unbiased/meta.json", "utf8")) as Reco
 const qs = readFileSync(".tmp/unbiased/qpool.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const h = (t: string) => createHash("sha1").update(t).digest("hex");
 const cache = new Map<string, number[]>();
-for (const f of [".tmp/bench/emb-cache-Qwen3-Embedding-0.6B.jsonl", ".tmp/unbiased/qemb.jsonl"]) for (const l of readFileSync(f, "utf8").split("\n")) { if (!l) continue; try { const o = JSON.parse(l); cache.set(o.h, o.v); } catch {} }
+for (const f of [".tmp/bench/emb-cache-Qwen3-Embedding-0.6B.jsonl", ".tmp/unbiased/qemb.jsonl"]) for (const l of readFileSync(f, "utf8").split("\n")) { if (!l) continue; try { const o = JSON.parse(l); cache.set(o.h, o.v); } catch { /* 跳过坏行 */ } }
 const vec = (t: string) => { const v = cache.get(h(t)); if (!v) throw new Error("缺向量: " + t.slice(0, 30)); return v; };
 const dot = (a: number[], b: number[]) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!; return s; };
 const chunks = (t: string) => { const o: string[] = []; for (let i = 0; i < t.length; i += 512) o.push(t.slice(i, i + 512)); return o.length ? o : [""]; };

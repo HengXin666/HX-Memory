@@ -1,7 +1,7 @@
 // src/adapters/dsh/llm-structurer.ts — TurnStructurer 的真实 AI 实现。
 // 把 turn 交给一次性模型调用结构化 (摘要/标签/要点), 失败回退启发式 (由 pipeline 兜底)。
 import type { Context } from "@deepseek-ai/cordis";
-import type { TurnStructurer, StructuredTurn } from "../../capture/structurer.ts";
+import type { TurnStructurer } from "../../capture/structurer.ts";
 import { agentSummarize } from "./llm-agent.ts";
 import { DEFAULT_NEGATIVE_LESSON_PROMPT, DEFAULT_STRUCTURER_PROMPT, fillTemplate } from "../../prompts.ts";
 import type { HxMemorySettings } from "./types.js";

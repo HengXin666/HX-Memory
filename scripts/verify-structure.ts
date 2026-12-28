@@ -327,12 +327,13 @@ function posixNormalize(p: string): string {
   return out.join("/");
 }
 
-// 产品入口: 包主入口 + 宿主适配层 + codex CLI + dsh 客户端 UI。
+// 产品入口: 包主入口 + 宿主适配层 + codex CLI + hx-lessons CLI + dsh 客户端 UI。
 const graph = moduleGraph();
 const ENTRY = [
   "src/index.ts",
   "src/adapters/dsh/index.ts",
   "src/adapters/codex/cli.ts",
+  "src/lessons/cli.ts",
   ...files.map((f) => relative(ROOT, f)).filter(/**
                                                  * 单文件 400 行约束与大文件拆分
                                                  * .agents/notes/implemented/simplification/2026-09-11-400-line-limit-and-split.md

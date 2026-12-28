@@ -12,11 +12,8 @@
 //   2. 事件 → 轮次 → 账本形状 → capture-ledger.ts;
 //   3. 本文件: 事件状态机 + 缓冲与冲刷 + 并发/生命周期。
 import type { CapturePipeline } from "../../capture/pipeline.ts";
-import type { CaptureNegativity } from "../../capture/engine.ts";
 import { isRecord, textOf } from "./session-text.js";
-import type { ReceiptPayload } from "./capture-ledger.ts";
-import type { EpisodeStore } from "../../kernel/ports.ts";
-import type { CaptureLog, CaptureSkipReason } from "./capture-log.ts";
+import type { CaptureSkipReason } from "./capture-log.ts";
 import { projectOfSession, lineageOfSession, type SessionLike } from "./project-key.ts";
 import {
   completeTurn,
@@ -24,7 +21,6 @@ import {
   skipOnTurnEnd,
   type FlushTurnDeps,
   type SessionEventLike,
-  type TurnPair,
 } from "./capture-ledger.ts";
 
 export type { SessionLike } from "./project-key.ts";

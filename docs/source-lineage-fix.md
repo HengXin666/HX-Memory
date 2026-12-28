@@ -32,7 +32,7 @@ memory_save:  source = "session:" + sessionId   (取不到时退回旧常量, �
 
 ## 3. 端到端验证 (真实路径, 非单测桩)
 
-`.tmp/bench/verify-source-e2e2.ts` 走**真实捕获路径** (`flushTurn` ← `capture-ledger`):
+`.tmp/bench/verify-source-e2e2.ts` 走**真实捕获路径** (`flushTurn` ← `capture-ledger`): <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 | 验证项 | 结果 |
 | --- | --- |

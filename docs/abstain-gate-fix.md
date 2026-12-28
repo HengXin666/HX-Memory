@@ -31,7 +31,7 @@
 
 `hybrid.ts` 里新增的弃权闸门用**字面**重合判断"库里有没有这条知识"。而向量通道存在的意义恰恰是"字面不重合也能召回"  两者直接冲突。
 
-实测 (`.tmp/bench/diagnose-abstain.ts`): 传 `coverageMode:"candidate"` 可跳过闸门, 于是能看到闸门生效前的真实命中。
+实测 (`.tmp/bench/diagnose-abstain.ts`): 传 `coverageMode:"candidate"` 可跳过闸门, 于是能看到闸门生效前的真实命中。 <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 | 指标 | 数值 |
 | --- | --- |
@@ -116,7 +116,7 @@ facade.ts 392→**282** 行, ports.ts 383→**340**, hybrid.ts 399→**390**。`
 
 用真实库跑 CLI `search` 时发现: **库外中文查询 "量子退相干实验装置校准" 返回了 5 条完全无关的记忆**, 未弃权。
 
-诊断 (`.tmp/bench/diag-abstain-real3.ts`):
+诊断 (`.tmp/bench/diag-abstain-real3.ts`): <!-- verify-docs:allow (.tmp/ 是本地临时目录, 不入版本库) -->
 
 ```text
 queryTerms.weighted = ["量子","相干","实验","装置","校准"]

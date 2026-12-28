@@ -213,8 +213,11 @@ export function auc(scored: ReadonlyArray<{ score: number; y: 0 | 1 }>): number 
 export function confusion(preds: ReadonlyArray<{ y: 0 | 1; hit: boolean }>): Confusion {
   let tp = 0, fn = 0, fp = 0, tn = 0;
   for (const p of preds) {
-    if (p.y === 1) p.hit ? tp++ : fn++;
-    else p.hit ? fp++ : tn++;
+    if (p.y === 1) {
+      if (p.hit) tp++;
+      else fn++;
+    } else if (p.hit) fp++;
+    else tn++;
   }
   return {
     tp, fn, fp, tn,
@@ -267,8 +270,11 @@ export function bootstrapCI(
   const byGroup = new Map<string, { tp: number; fn: number; fp: number; tn: number }>();
   for (const p of preds) {
     const c = byGroup.get(p.group) ?? { tp: 0, fn: 0, fp: 0, tn: 0 };
-    if (p.y === 1) p.hit ? c.tp++ : c.fn++;
-    else p.hit ? c.fp++ : c.tn++;
+    if (p.y === 1) {
+      if (p.hit) c.tp++;
+      else c.fn++;
+    } else if (p.hit) c.fp++;
+    else c.tn++;
     byGroup.set(p.group, c);
   }
   const groups = [...byGroup.keys()].sort();
